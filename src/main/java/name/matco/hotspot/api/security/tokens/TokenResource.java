@@ -18,6 +18,7 @@ import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 import jakarta.ws.rs.core.SecurityContext;
 
+import name.matco.hotspot.api.security.AuthenticationRequestFilter;
 import name.matco.hotspot.model.User;
 import name.matco.hotspot.repositories.UserRepository;
 
@@ -51,7 +52,7 @@ public class TokenResource {
 		@HeaderParam(HttpHeaders.AUTHORIZATION) final String authorization
 	) throws Exception {
 		final User user = (User) sc.getUserPrincipal();
-		jwtService.revoke(user, authorization);
+		jwtService.revoke(user, AuthenticationRequestFilter.retrieveToken(authorization));
 		return Response.noContent().build();
 	}
 

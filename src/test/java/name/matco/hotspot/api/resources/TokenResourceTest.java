@@ -16,6 +16,24 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 public class TokenResourceTest extends AuthenticatedTest {
 
 	@Test
+	public void bearerLogoutRevokesToken() {
+		createUser();
+		getToken();
+		try(final var response = target("me").request().get()) {
+			assertEquals(200, response.getStatus());
+		}
+		try(final var response = target("tokens").request().delete()) {
+			assertEquals(204, response.getStatus());
+		}
+		try(final var response = target("me").request().get()) {
+			assertEquals(401, response.getStatus());
+		}
+		try(final var response = target("tokens").request().delete()) {
+			assertEquals(401, response.getStatus());
+		}
+	}
+
+	@Test
 	public void issuesAndRevokesToken() {
 		createUser();
 
