@@ -1,5 +1,6 @@
 package name.matco.hotspot.api.security.tokens;
 
+import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.util.Date;
 
@@ -52,7 +53,7 @@ public class JWTService {
 
 	public boolean revoke(final User user, final String token) {
 		final DecodedJWT jwt = verifier.verify(token);
-		final RevokedToken revokedToken = new RevokedToken(token, jwt.getExpiresAt().toInstant(), user.getPk());
+		final RevokedToken revokedToken = new RevokedToken(token, jwt.getExpiresAt().toInstant().atZone(ZoneOffset.UTC), user.getPk());
 		revokedTokenRepository.save(revokedToken);
 		return true;
 	}

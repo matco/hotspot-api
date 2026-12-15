@@ -13,6 +13,8 @@ import org.glassfish.hk2.utilities.BuilderHelper;
 import org.jooq.DSLContext;
 import org.junit.jupiter.api.BeforeAll;
 
+import name.matco.hotspot.api.security.tokens.RevokedTokenRepository;
+import name.matco.hotspot.api.security.tokens.RevokedTokenRepositoryDb;
 import name.matco.hotspot.helpers.InitDatabase;
 import name.matco.hotspot.repositories.db.SpotRepositoryDb;
 import name.matco.hotspot.repositories.db.StashRepositoryDb;
@@ -37,6 +39,7 @@ public class RepositoryTest {
 		config.bind(BuilderHelper.link(UserRepositoryDb.class).to(UserRepository.class).in(Singleton.class).build());
 		config.bind(BuilderHelper.link(StashRepositoryDb.class).to(StashRepository.class).in(Singleton.class).build());
 		config.bind(BuilderHelper.link(SpotRepositoryDb.class).to(SpotRepository.class).in(Singleton.class).build());
+		config.bind(BuilderHelper.link(RevokedTokenRepositoryDb.class).to(RevokedTokenRepository.class).in(Singleton.class).build());
 		config.commit();
 		//initialize database
 		InitDatabase.createDatabase(LOCATOR.getService(DSLContext.class));
