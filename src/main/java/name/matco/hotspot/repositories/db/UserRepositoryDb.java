@@ -25,6 +25,11 @@ public class UserRepositoryDb implements UserRepository {
 	}
 
 	@Override
+	public Optional<User> getByPk(final int pk) {
+		return dsl.selectFrom(USERS).where(USERS.PK.eq(pk)).fetchOptionalInto(User.class);
+	}
+
+	@Override
 	public Optional<User> getByEmail(final String email) {
 		return dsl.selectFrom(USERS).where(USERS.EMAIL.eq(email)).fetchOptionalInto(User.class);
 	}

@@ -20,6 +20,11 @@ public class UserRepositoryMock implements UserRepository {
 	}
 
 	@Override
+	public Optional<User> getByPk(final int pk) {
+		return users.stream().filter(u -> u.getPk() == pk).findFirst();
+	}
+
+	@Override
 	public Optional<User> getByEmail(final String email) {
 		return users.stream().filter(u -> u.getEmail().equals(email)).findFirst();
 	}

@@ -36,7 +36,7 @@ public class JWTService {
 		final var expirationDate = ZonedDateTime.now().plusDays(JWT_EXPIRATION_VALIDITY_DAYS);
 		return JWT.create()
 			.withIssuer(JWT_ISSUER)
-			.withClaim("user", user.getEmail())
+			.withSubject(Integer.toString(user.getPk()))
 			.withExpiresAt(Date.from(expirationDate.toInstant()))
 			.sign(algorithm);
 	}

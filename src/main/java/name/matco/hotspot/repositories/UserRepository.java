@@ -11,6 +11,8 @@ public interface UserRepository {
 
 	List<User> getAll();
 
+	Optional<User> getByPk(int pk);
+
 	Optional<User> getByEmail(String email);
 
 	Optional<User> getByHandle(String handle);

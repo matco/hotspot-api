@@ -87,7 +87,7 @@ public class AuthenticationRequestFilter implements ContainerRequestFilter {
 			try {
 				//check if token is valid
 				final DecodedJWT jwt = jwtService.verify(token);
-				final Optional<User> user = userRepository.getByEmail(jwt.getClaim("user").asString());
+				final Optional<User> user = userRepository.getByPk(Integer.parseInt(jwt.getSubject()));
 				if(user.isPresent()) {
 					LOGGER.info("Create security context for user {}", user.get().getEmail());
 					context.setSecurityContext(new AppSecurityContext(user.get()));
@@ -96,7 +96,7 @@ public class AuthenticationRequestFilter implements ContainerRequestFilter {
 					context.abortWith(Response.status(Response.Status.UNAUTHORIZED).entity(new ErrorResponse("User is no longer valid. Please login again.")).build());
 				}
 			}
-			catch(final JWTVerificationException | InvalidToken e) {
+			catch(final JWTVerificationException | InvalidToken | NumberFormatException e) {
 				LOGGER.catching(Level.INFO, e);
 				context.abortWith(Response.status(Response.Status.UNAUTHORIZED).entity(new ErrorResponse("Invalid token. Please login again.")).build());
 			}
