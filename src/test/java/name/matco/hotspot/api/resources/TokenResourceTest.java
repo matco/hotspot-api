@@ -16,8 +16,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 public class TokenResourceTest extends AuthenticatedTest {
 
 	@Test
-	public void test_token_crud() {
-		create_user();
+	public void issuesAndRevokesToken() {
+		createUser();
 
 		final Credentials credentials = new Credentials();
 		credentials.email = AuthenticatedTest.USER_EMAIL;

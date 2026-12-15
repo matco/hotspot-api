@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class UserTest {
 
 	@Test
-	public void test_password_hash() {
+	public void hashesAndVerifiesPasswordsWithRandomSalt() {
 		final var password = "password";
 		final User user = new User();
 		user.setPlainTextPassword(password);

@@ -41,16 +41,16 @@ public class AuthenticatedTest extends APITest {
 		});
 	}
 
-	public void create_user() {
+	public void createUser() {
 		final var newUser = new UserDto(USER_EMAIL, USER_PASSWORD, USER_NAME);
 		user = target("users").request().post(Entity.entity(newUser, MediaType.APPLICATION_JSON)).readEntity(UserDto.class);
 	}
 
-	public void delete_user() {
+	public void deleteUser() {
 		target(String.format("users/%", user.handle())).request().delete();
 	}
 
-	public void get_token(final String email, final String password) {
+	public void getToken(final String email, final String password) {
 		final Credentials credentials = new Credentials();
 		credentials.email = email;
 		credentials.password = password;
@@ -58,11 +58,11 @@ public class AuthenticatedTest extends APITest {
 		token = response.get("token");
 	}
 
-	public void get_token() {
-		get_token(USER_EMAIL, USER_PASSWORD);
+	public void getToken() {
+		getToken(USER_EMAIL, USER_PASSWORD);
 	}
 
-	public void revoke_token() {
+	public void revokeToken() {
 		target("tokens").request().delete();
 	}
 

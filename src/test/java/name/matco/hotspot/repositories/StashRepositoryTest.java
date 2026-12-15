@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class StashRepositoryTest extends RepositoryTest {
 
 	@Test
-	public void test() throws EmailAlreadyExistsException {
+	public void savesAndSearchesStashesByName() throws EmailAlreadyExistsException {
 		final User user = new User();
 		user.setName("John Doe");
 		user.setEmail("john.doe@matco.name");

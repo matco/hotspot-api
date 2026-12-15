@@ -26,7 +26,7 @@ public class SpotResourceTest extends AuthenticatedTest {
 	};
 
 	@Test
-	public void test_spot_crud() {
+	public void createsUpdatesAndDeletesSpot() {
 		final Spot newSpot = new Spot();
 		newSpot.setName("Annecy city hall");
 		newSpot.setLatitude(45.8990465d);
@@ -40,8 +40,8 @@ public class SpotResourceTest extends AuthenticatedTest {
 		response = target(ENDPOINT).request().post(Entity.entity(newSpot, MediaType.APPLICATION_JSON));
 		assertEquals(Status.UNAUTHORIZED.getStatusCode(), response.getStatus());
 
-		create_user();
-		get_token();
+		createUser();
+		getToken();
 
 		//retrieve spots
 		response = target(ENDPOINT).request().get();

@@ -26,7 +26,7 @@ public class StashResourceTest extends AuthenticatedTest {
 	};
 
 	@Test
-	public void test_stash_crud() {
+	public void createsUpdatesAndDeletesStash() {
 		final Stash newStash = new Stash();
 		newStash.setName("City halls");
 		newStash.setDescription("Some beautiful city halls");
@@ -38,8 +38,8 @@ public class StashResourceTest extends AuthenticatedTest {
 		response = target(ENDPOINT).request().post(Entity.entity(newStash, MediaType.APPLICATION_JSON));
 		assertEquals(Status.UNAUTHORIZED.getStatusCode(), response.getStatus());
 
-		create_user();
-		get_token();
+		createUser();
+		getToken();
 
 		//retrieve stashes
 		response = target(ENDPOINT).request().get();

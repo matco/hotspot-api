@@ -25,7 +25,7 @@ public class UserResourceTest extends APITest {
 	}
 
 	@Test
-	public void test_user_crud() {
+	public void registersAuthenticatesAndDeletesUser() {
 		final String name = String.format("%s %s", generateNamePart(), generateNamePart());
 		final String email = String.format("%s@matco.name", name.replace(" ", "."));
 		final String password = "password";
