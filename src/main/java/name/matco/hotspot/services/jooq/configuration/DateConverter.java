@@ -1,7 +1,7 @@
 package name.matco.hotspot.services.jooq.configuration;
 
 import java.time.LocalDateTime;
-import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 
 import org.jooq.Converter;
@@ -15,7 +15,7 @@ public class DateConverter implements Converter<LocalDateTime, ZonedDateTime> {
 		if(time == null) {
 			return null;
 		}
-		return time.atZone(ZoneId.of("UTC"));
+		return time.atZone(ZoneOffset.UTC);
 	}
 
 	@Override
@@ -23,7 +23,7 @@ public class DateConverter implements Converter<LocalDateTime, ZonedDateTime> {
 		if(time == null) {
 			return null;
 		}
-		return time.toLocalDateTime();
+		return time.withZoneSameInstant(ZoneOffset.UTC).toLocalDateTime();
 	}
 
 	@Override
