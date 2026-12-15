@@ -2,16 +2,11 @@ package name.matco.hotspot.api.security;
 
 import java.security.Principal;
 
-import jakarta.inject.Inject;
 import jakarta.ws.rs.core.SecurityContext;
 
 import name.matco.hotspot.model.User;
-import name.matco.hotspot.repositories.UserRepository;
 
 public class AppSecurityContext implements SecurityContext {
-
-	@Inject
-	UserRepository userRepository;
 
 	private final User user;
 

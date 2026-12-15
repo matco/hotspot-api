@@ -20,8 +20,12 @@ import static name.matco.hotspot.model.jooq.Tables.STASH;
 
 public class StashRepositoryDb implements StashRepository {
 
+	private final DSLContext dsl;
+
 	@Inject
-	private DSLContext dsl;
+	public StashRepositoryDb(final DSLContext dsl) {
+		this.dsl = dsl;
+	}
 
 	@Override
 	public Optional<Stash> getByUuid(final String uuid) {

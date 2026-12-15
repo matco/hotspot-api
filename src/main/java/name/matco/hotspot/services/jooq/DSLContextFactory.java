@@ -18,8 +18,12 @@ public class DSLContextFactory implements Factory<DSLContext> {
 			.withRenderImplicitJoinToManyType(RenderImplicitJoinType.INNER_JOIN);
 	}
 
+	private final ConnectionProvider connectionProvider;
+
 	@Inject
-	private ConnectionProvider connectionProvider;
+	public DSLContextFactory(final ConnectionProvider connectionProvider) {
+		this.connectionProvider = connectionProvider;
+	}
 
 	@Override
 	public DSLContext provide() {

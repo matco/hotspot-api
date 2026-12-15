@@ -27,8 +27,12 @@ public class MeResource {
 	@Context
 	private SecurityContext sc;
 
+	private final UserRepository userRepository;
+
 	@Inject
-	private UserRepository userRepository;
+	public MeResource(final UserRepository userRepository) {
+		this.userRepository = userRepository;
+	}
 
 	@GET
 	public UserDto getUser() {

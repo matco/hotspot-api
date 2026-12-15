@@ -51,11 +51,14 @@ public class AuthenticationRequestFilter implements ContainerRequestFilter {
 	@Context
 	private ResourceInfo resourceInfo;
 
-	@Inject
-	private JWTService jwtService;
+	private final JWTService jwtService;
+	private final UserRepository userRepository;
 
 	@Inject
-	private UserRepository userRepository;
+	public AuthenticationRequestFilter(final JWTService jwtService, final UserRepository userRepository) {
+		this.jwtService = jwtService;
+		this.userRepository = userRepository;
+	}
 
 	@Override
 	public void filter(final ContainerRequestContext context) {

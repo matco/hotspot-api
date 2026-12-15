@@ -35,11 +35,14 @@ public class StashResource {
 	@Context
 	private SecurityContext sc;
 
-	@Inject
-	private StashRepository stashRepository;
+	private final StashRepository stashRepository;
+	private final SpotRepository spotRepository;
 
 	@Inject
-	private SpotRepository spotRepository;
+	public StashResource(final StashRepository stashRepository, final SpotRepository spotRepository) {
+		this.stashRepository = stashRepository;
+		this.spotRepository = spotRepository;
+	}
 
 	@GET
 	public List<Stash> allStashes(@QueryParam("search") final String search) {

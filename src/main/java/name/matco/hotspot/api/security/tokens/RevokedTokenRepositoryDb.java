@@ -12,8 +12,12 @@ import static name.matco.hotspot.model.jooq.Tables.REVOKED_TOKEN;
 
 public class RevokedTokenRepositoryDb implements RevokedTokenRepository {
 
+	private final DSLContext dsl;
+
 	@Inject
-	private DSLContext dsl;
+	public RevokedTokenRepositoryDb(final DSLContext dsl) {
+		this.dsl = dsl;
+	}
 
 	@Override
 	public Optional<RevokedToken> getByToken(final String token) {

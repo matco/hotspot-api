@@ -11,8 +11,12 @@ import name.matco.hotspot.services.datasource.ConnectionProvider;
 
 public class DSLContextFactoryMock implements Factory<DSLContext> {
 
+	private final ConnectionProvider connectionProvider;
+
 	@Inject
-	private ConnectionProvider connectionProvider;
+	public DSLContextFactoryMock(final ConnectionProvider connectionProvider) {
+		this.connectionProvider = connectionProvider;
+	}
 
 	@Override
 	public DSLContext provide() {

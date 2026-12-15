@@ -30,11 +30,14 @@ public class TokenResource {
 	@Context
 	private SecurityContext sc;
 
-	@Inject
-	private JWTService jwtService;
+	private final JWTService jwtService;
+	private final UserRepository userRepository;
 
 	@Inject
-	private UserRepository userRepository;
+	public TokenResource(final JWTService jwtService, final UserRepository userRepository) {
+		this.jwtService = jwtService;
+		this.userRepository = userRepository;
+	}
 
 	@POST
 	@PermitAll

@@ -32,14 +32,17 @@ import name.matco.hotspot.repositories.UserRepository;
 @Produces(MediaType.APPLICATION_JSON)
 public class UserResource {
 
-	@Inject
-	private JWTService jwtService;
-
-	@Inject
-	private UserRepository userRepository;
+	private final JWTService jwtService;
+	private final UserRepository userRepository;
 
 	@Context
 	private SecurityContext sc;
+
+	@Inject
+	public UserResource(final JWTService jwtService, final UserRepository userRepository) {
+		this.jwtService = jwtService;
+		this.userRepository = userRepository;
+	}
 
 	@GET
 	@Path("{handle}")

@@ -17,12 +17,12 @@ public class RevokedTokenCleaner {
 
 	private static final int TOKEN_CHECK_INTERVAL = 60; //in seconds
 
-	@Inject
-	private DSLContext dsl;
-
+	private final DSLContext dsl;
 	private final ScheduledExecutorService cleaner;
 
-	public RevokedTokenCleaner() {
+	@Inject
+	public RevokedTokenCleaner(final DSLContext dsl) {
+		this.dsl = dsl;
 		cleaner = Executors.newSingleThreadScheduledExecutor();
 
 		final Runnable clean = () -> {

@@ -32,11 +32,15 @@ import name.matco.hotspot.repositories.SpotRepository;
 @Consumes(MediaType.APPLICATION_JSON)
 public class SpotResource {
 
-	@Inject
-	private SpotRepository spotRepository;
+	private final SpotRepository spotRepository;
 
 	@Context
 	private SecurityContext sc;
+
+	@Inject
+	public SpotResource(final SpotRepository spotRepository) {
+		this.spotRepository = spotRepository;
+	}
 
 	@GET
 	public List<Spot> allSpots(@QueryParam("search") final String search) {

@@ -23,8 +23,12 @@ import static name.matco.hotspot.model.jooq.Tables.STASH_SPOT;
 
 public class SpotRepositoryDb implements SpotRepository {
 
+	private final DSLContext dsl;
+
 	@Inject
-	private DSLContext dsl;
+	public SpotRepositoryDb(final DSLContext dsl) {
+		this.dsl = dsl;
+	}
 
 	@Override
 	public Optional<Spot> getByUuid(final String uuid) {

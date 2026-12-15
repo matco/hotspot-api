@@ -17,8 +17,7 @@ import name.matco.hotspot.model.User;
 
 public class JWTService {
 
-	@Inject
-	private RevokedTokenRepository revokedTokenRepository;
+	private final RevokedTokenRepository revokedTokenRepository;
 
 	private final static String JWT_ISSUER = "api";
 	private final static String JWT_SECRET = RandomStringUtils.randomAlphanumeric(32);
@@ -27,7 +26,9 @@ public class JWTService {
 	private final Algorithm algorithm;
 	private final JWTVerifier verifier;
 
-	public JWTService() throws IllegalArgumentException {
+	@Inject
+	public JWTService(final RevokedTokenRepository revokedTokenRepository) throws IllegalArgumentException {
+		this.revokedTokenRepository = revokedTokenRepository;
 		algorithm = Algorithm.HMAC256(JWT_SECRET);
 		verifier = JWT.require(algorithm).withIssuer(JWT_ISSUER).build();
 	}

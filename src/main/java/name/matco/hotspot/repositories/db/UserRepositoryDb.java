@@ -16,8 +16,12 @@ import static name.matco.hotspot.model.jooq.Tables.USERS;
 
 public class UserRepositoryDb implements UserRepository {
 
+	private final DSLContext dsl;
+
 	@Inject
-	private DSLContext dsl;
+	public UserRepositoryDb(final DSLContext dsl) {
+		this.dsl = dsl;
+	}
 
 	@Override
 	public List<User> getAll() {
