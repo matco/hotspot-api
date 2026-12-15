@@ -15,9 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout the project
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up the JDK
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '25'
@@ -35,14 +35,14 @@ jobs:
         shell: bash
         run: mvn jacoco:report
       - name: Transform coverage report to PDF
-        uses: LukaszLapaj/html-to-pdf-action@master
+        uses: LukaszLapaj/html-to-pdf-action@2.0.0
         with:
           htmlFile: target/site/jacoco/index.html
           outputFile: coverage-report.pdf
           pdfOptions: '{"format": "A4", "margin": {"top": "10mm", "left": "10mm", "right": "10mm", "bottom": "10mm"}}'
 
       - name: Store test reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reports
           path: |
