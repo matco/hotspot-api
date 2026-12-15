@@ -52,6 +52,7 @@ public class User implements Principal {
 		this.email = email;
 	}
 
+	@JsonIgnore
 	public final String getPassword() {
 		return password;
 	}

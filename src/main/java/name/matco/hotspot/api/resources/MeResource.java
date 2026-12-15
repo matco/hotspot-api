@@ -1,7 +1,5 @@
 package name.matco.hotspot.api.resources;
 
-import java.security.Principal;
-
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
@@ -13,6 +11,7 @@ import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 import jakarta.ws.rs.core.SecurityContext;
 
+import name.matco.hotspot.api.dto.UserDto;
 import name.matco.hotspot.model.User;
 import name.matco.hotspot.repositories.UserRepository;
 
@@ -32,8 +31,8 @@ public class MeResource {
 	private UserRepository userRepository;
 
 	@GET
-	public Principal getUser() throws Exception {
-		return sc.getUserPrincipal();
+	public UserDto getUser() {
+		return new UserDto((User) sc.getUserPrincipal());
 	}
 
 	@Path("/password")
