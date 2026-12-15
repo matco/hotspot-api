@@ -6,7 +6,6 @@ import org.glassfish.hk2.utilities.binding.AbstractBinder;
 import org.jooq.DSLContext;
 
 import name.matco.hotspot.api.security.tokens.JWTService;
-import name.matco.hotspot.api.security.tokens.RevokedTokenCleaner;
 import name.matco.hotspot.api.security.tokens.RevokedTokenRepository;
 import name.matco.hotspot.api.security.tokens.RevokedTokenRepositoryDb;
 import name.matco.hotspot.repositories.SpotRepository;
@@ -32,7 +31,6 @@ public class AppBinder extends AbstractBinder {
 		bind(SpotRepositoryDb.class).to(SpotRepository.class).in(Singleton.class);
 		//api
 		bind(RevokedTokenRepositoryDb.class).to(RevokedTokenRepository.class).in(Singleton.class);
-		bind(RevokedTokenCleaner.class).to(RevokedTokenCleaner.class).in(Singleton.class);
 		bind(JWTService.class).to(JWTService.class).in(Singleton.class);
 	}
 

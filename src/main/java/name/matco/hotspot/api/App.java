@@ -10,6 +10,8 @@ import org.glassfish.jersey.media.multipart.MultiPartFeature;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.server.filter.RolesAllowedDynamicFeature;
 
+import name.matco.hotspot.api.security.tokens.RevokedTokenCleaner;
+
 @ApplicationPath("/")
 public class App extends ResourceConfig {
 
@@ -22,6 +24,7 @@ public class App extends ResourceConfig {
 		packages(getClass().getPackage().getName());
 		//dependencies injection
 		register(new AppBinder());
+		register(RevokedTokenCleaner.class);
 		//jersey advanced features
 		register(JacksonFeature.class);
 		register(MultiPartFeature.class);

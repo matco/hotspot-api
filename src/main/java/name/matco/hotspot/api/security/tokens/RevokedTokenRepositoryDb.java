@@ -1,5 +1,7 @@
 package name.matco.hotspot.api.security.tokens;
 
+import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.Optional;
 
 import jakarta.inject.Inject;
@@ -17,6 +19,13 @@ public class RevokedTokenRepositoryDb implements RevokedTokenRepository {
 	@Inject
 	public RevokedTokenRepositoryDb(final DSLContext dsl) {
 		this.dsl = dsl;
+	}
+
+	@Override
+	public int deleteExpired(final Instant cutoff) {
+		return dsl.deleteFrom(REVOKED_TOKEN)
+			.where(REVOKED_TOKEN.EXPIRATION_DATE.le(cutoff.atZone(ZoneOffset.UTC)))
+			.execute();
 	}
 
 	@Override

@@ -13,8 +13,30 @@ import name.matco.hotspot.repositories.UserRepository;
 import static name.matco.hotspot.model.jooq.Tables.REVOKED_TOKEN;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class RevokedTokenRepositoryDbTest extends RepositoryTest {
+
+	@Test
+	public void deletesOnlyRevocationsAtOrBeforeCutoff() throws EmailAlreadyExistsException {
+		final var user = new User();
+		user.setPk(1);
+		user.setName("Cleanup Owner");
+		user.setEmail("cleanup@example.com");
+		LOCATOR.getService(UserRepository.class).save(user);
+
+		final var repository = LOCATOR.getService(RevokedTokenRepository.class);
+		final var cutoff = ZonedDateTime.parse("2025-12-15T12:00:00Z");
+		repository.save(new RevokedToken("expired", cutoff.minusSeconds(1), user.getPk()));
+		repository.save(new RevokedToken("boundary", cutoff, user.getPk()));
+		repository.save(new RevokedToken("active", cutoff.plusSeconds(1), user.getPk()));
+
+		assertEquals(2, repository.deleteExpired(cutoff.toInstant()));
+		assertTrue(repository.getByToken("expired").isEmpty());
+		assertTrue(repository.getByToken("boundary").isEmpty());
+		assertTrue(repository.getByToken("active").isPresent());
+		assertEquals(0, repository.deleteExpired(cutoff.toInstant()));
+	}
 
 	@Test
 	public void storesExpirationInUtcAndPreservesInstant() throws EmailAlreadyExistsException {
