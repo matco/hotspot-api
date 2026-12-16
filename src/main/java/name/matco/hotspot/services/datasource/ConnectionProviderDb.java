@@ -1,5 +1,6 @@
 package name.matco.hotspot.services.datasource;
 
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Properties;
@@ -19,7 +20,7 @@ public class ConnectionProviderDb implements ConnectionProvider {
 		ds = new HikariDataSource();
 		ds.setJdbcUrl(
 			String.format(
-				"jdbc:mariadb://%s:%s/%s?characterEncoding=utf-8&useUnicode=true&useLegacyDatetimeCode=false&serverTimezone=GMT&useSSL=false",
+				"jdbc:mariadb://%s:%s/%s?createDatabaseIfNotExist=true&allowMultiQueries=true&characterEncoding=utf-8&useUnicode=true&useLegacyDatetimeCode=false&serverTimezone=GMT&useSSL=false",
 				properties.getProperty("db.host"),
 				properties.getProperty("db.port"),
 				properties.getProperty("db.name")
@@ -27,6 +28,13 @@ public class ConnectionProviderDb implements ConnectionProvider {
 		);
 		ds.setUsername(properties.getProperty("db.user"));
 		ds.setPassword(properties.getProperty("db.password"));
+		try(final Connection connection = ds.getConnection()) {
+			DatabaseInitializer.initialize(connection);
+		}
+		catch(final SQLException | IOException | RuntimeException e) {
+			ds.close();
+			throw new IllegalStateException("Could not initialize the application database", e);
+		}
 	}
 
 	@Override
