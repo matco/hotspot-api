@@ -1,6 +1,5 @@
 package name.matco.hotspot.api;
 
-import java.io.IOException;
 import java.util.Properties;
 
 import jakarta.ws.rs.ApplicationPath;
@@ -33,16 +32,9 @@ public class App extends ResourceConfig {
 		//register(AuthenticationRequestFilter.class);
 	}
 
-	public static Properties getAppProperties() {
+	public static synchronized Properties getAppProperties() {
 		if(PROPERTIES == null) {
-			PROPERTIES = new Properties();
-			try {
-				PROPERTIES.load(App.class.getResourceAsStream("/config.properties"));
-			}
-			catch(final IOException e) {
-				e.printStackTrace();
-			}
-			PROPERTIES.putAll(System.getProperties());
+			PROPERTIES = AppConfiguration.load(System.getenv(), System.getProperties());
 		}
 		return PROPERTIES;
 	}
