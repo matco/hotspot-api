@@ -35,11 +35,11 @@ jobs:
         shell: bash
         run: mvn jacoco:report
       - name: Transform coverage report to PDF
-        uses: LukaszLapaj/html-to-pdf-action@2.0.0
-        with:
-          htmlFile: target/site/jacoco/index.html
-          outputFile: coverage-report.pdf
-          pdfOptions: '{"format": "A4", "margin": {"top": "10mm", "left": "10mm", "right": "10mm", "bottom": "10mm"}}'
+        run: |
+          test -s target/site/jacoco/index.html
+          google-chrome --headless --disable-gpu --no-pdf-header-footer \
+            --print-to-pdf=coverage-report.pdf "file://${GITHUB_WORKSPACE}/target/site/jacoco/index.html"
+          test -s coverage-report.pdf
 
       - name: Store test reports
         uses: actions/upload-artifact@v7
